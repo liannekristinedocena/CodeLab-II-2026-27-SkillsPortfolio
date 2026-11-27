@@ -8,7 +8,7 @@ root = tk.Tk()
 root.title("Joke Assistant")
 root.geometry("520x570")
 root.resizable(0, 0)
-root.configure(bg='#f3d9b8')
+root.configure(bg='#ff8c42')
 
 
 jokes = [] #creates an empty jokes list         
