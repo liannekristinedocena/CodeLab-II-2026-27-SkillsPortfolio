@@ -17,6 +17,7 @@ current_punchline = "" #creates an empty string variable that will store the pun
 JOKES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "randomJokes.txt")
 
 
+#a function that reads the joke file and returns a list of setup and punchline pairs
 def loadJokes(filename):
     loaded = [] #Creates an empty list to store all the jokes in 
     file = open(filename, encoding="utf-8") #Tells python to open a specific file. UTF=8 allows the program to load special characters 
@@ -30,6 +31,7 @@ def loadJokes(filename):
     return loaded
 
 
+#a function that asks the user to confirm before telling a joke
 def confirmJoke():
     confirm = messagebox.askyesno(
         "Proceed?",
@@ -40,6 +42,7 @@ def confirmJoke():
         tellJoke()
 
 
+#a function that asks the user to confirm before closing the program 
 def confirmQuit():
     confirm = messagebox.askyesno(
         "Quit?",
@@ -50,6 +53,7 @@ def confirmQuit():
         root.destroy()
 
 
+#a function that picks a random joke, shows the setup, and swaps the buttons on screen
 def tellJoke():
     global current_punchline
 
@@ -66,6 +70,7 @@ def tellJoke():
     quit_button.pack(pady=6) #...and puts it back underneath the other buttons
 
 
+#a function that shows the punchline of the current joke
 def showPunchline():
     mascot_label.config(text=random.choice(["😂", "🤣", "😆", "😹"])) #Picks a random laughing face
     punchline_label.config(text=current_punchline) #Displays the answer stored in current_punchline onto the program using the punchline label 

@@ -15,7 +15,7 @@ students=[]
 marks=160
 
 
-def loadStudents(filename):
+def loadStudents(filename): #loads the data 
     info=[] #creates an empty list called info
     file = open(filename, encoding="utf-8-sig")
     file.readline()
@@ -69,13 +69,13 @@ def format(student):
     text += "Grade: " + getGrade(percentage) + "\n" #gets an adds the student grade based on the percentage 
     return text #returns the formatted student information 
 
-
+#a function that displays the formatted information whenever it is called 
 def showOutput(text):
     output.config(state="normal")
     output.delete("1.0", tk.END)
     output.insert(tk.END, text)
 
-
+#a function that formats all the student information as well as the number of students in class + average percentage and calls onto the showoutput func to display onto the main screen
 def viewAll():
     text = "" #creates an empty string to store all student information 
     total_avr = 0
@@ -92,6 +92,7 @@ def viewAll():
 
     showOutput(text) #calls the showOutput function and displays it in the GUI 
 
+#a function that allows the user to search for a specific student using student name or code 
 def search():
     word=search_entry.get().strip().lower()
     #search_entry.get retrieves what the user types into the search box 
@@ -116,7 +117,9 @@ def search():
         text="No student found."
     showOutput(text)
 
-def highest(): #a function that displays the student with the highest score 
+
+#a function that displays the student with the highest score 
+def highest(): 
     highest=max(student[2]+student[3] for student in students)
     #adds the course and exam marks and looks for the highest sum from the students in the list. 
 
@@ -127,6 +130,8 @@ def highest(): #a function that displays the student with the highest score
             text+=format(student) + "\n" #adds the formatted information to the output text 
     showOutput(text)
 
+
+#a function that displays the student with the lowest score 
 def lowest(): #a function that displays the student with the lowest score
     lowest=min(student[2]+student[3] for student in students) 
     text="Student with the lowest total score:\n\n"
@@ -134,6 +139,7 @@ def lowest(): #a function that displays the student with the lowest score
         if student[2] + student[3] == lowest:
             text+=format(student) + "\n"
     showOutput(text)
+
 
 #a function that loads the original student records from a text file 
 def loadRawStudents(filename):
@@ -186,7 +192,8 @@ def saveStudents():
     students = loadStudents(MARKS_FILE) #reloads the updated file to refresh the students list 
 
 
-def addStudent(): #a function that creates a new window for adding student information 
+#a function that creates a new window for adding student information 
+def addStudent(): 
     form=tk.Toplevel(root) #creates a new window connected to the main application 
     form.title("Add Student") 
     form.geometry("300x400")
@@ -255,7 +262,8 @@ def deleteStudent():
     tk.Button(form, text="Delete", command=delete).pack(pady=10)
 
 
-def updateStudent(): # a function that updates a student in the student records 
+# a function that updates a student in the student records 
+def updateStudent(): 
     form = tk.Toplevel(root)
     form.title("Update Student")
     form.geometry("300x180")
@@ -323,6 +331,7 @@ def updateStudent(): # a function that updates a student in the student records
 
     tk.Button(form, text="Find Student",
               command=findStudent).pack(pady=10) #creates a button that searches for the student 
+
 
 
 def sortStudents(order): 

@@ -1,6 +1,5 @@
 import random
 import tkinter as tk
-from PIL import ImageTk, Image 
 from tkinter import messagebox
 import time 
 
@@ -115,7 +114,7 @@ def displayMenu():
               bg='#e3bdb5', fg='#3d2f2f', font=("Century Gothic", 13, 'bold'), cursor="hand2", pady=5).pack(pady=6)
 
 
-
+#a function that asks the user to confirm their chosen difficulty. It starts the quiz if user presses confirm.
 def Difficulty(chosen_level):
     confirm = messagebox.askyesno( #Displays a pop-up message box that asks the user if they want to proceed with the chosen difficulty 
         "Confirm Difficulty",
@@ -182,6 +181,7 @@ def nextQuestion():
     displayProblem() #calls on the displayProblem() function to display the questions on the GUI 
 
 
+#a function that displays the current question onto the screen
 def displayProblem():
     global entry, feedback_label, timer_label,question_start_time
     clearFrame()
@@ -231,7 +231,7 @@ def displayProblem():
     countdown()
 
 
-
+#a function that rewards the user with points based on how many attempts they've taken
 def submitAnswer():
     global score, attempt #allows the function to access the score and attempt variables 
 
@@ -263,7 +263,7 @@ def submitAnswer():
         showFeedback(message + " The correct answer was " + str(answer) + ".", "#b47878") #runs if the answer is incorrect on the second attempt 
 
 
-
+#a function that displays feedback after every quiz 
 def showFeedback(text, colour):
     global time_id, total_time,question_start_time
 
@@ -305,6 +305,7 @@ def showFeedback(text, colour):
     root.bind("<Return>", lambda event: nextQuestion())
 
 
+#displays the overall quiz results 
 def displayResults():
     clearFrame()
 
